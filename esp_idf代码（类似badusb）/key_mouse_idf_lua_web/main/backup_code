@@ -1,0 +1,35 @@
+#include <stdlib.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "mylua.h"
+#include "mouse_and_keyboard.h"
+
+lua_State *L;
+
+const char *lua_script = 
+"function demo_loop()\n"
+"    while true do\n"
+"        keyPressed({HID_KEY_A})\n"
+"        delay(50)\n"
+"        keyReleased()\n"
+"        delay(10000)\n"
+"    end\n"
+"end\n"
+"demo_loop()\n";
+
+void app_main(void)
+{
+    
+
+    init_USB();
+    printf("what?");
+    init_lua(&L);
+    printf("the?");
+    if (luaL_dostring(L, lua_script) != LUA_OK) {
+        const char *error_msg = lua_tostring(L, -1);
+        printf("Lua error: %s\n", error_msg);
+        lua_pop(L, 1); // 清除错误信息
+    }
+    printf("hell?");
+    while(true);
+}

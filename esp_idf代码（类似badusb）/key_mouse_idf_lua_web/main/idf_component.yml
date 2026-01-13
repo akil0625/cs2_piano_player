@@ -1,0 +1,9 @@
+## IDF Component Manager Manifest File
+dependencies:
+  espressif/esp_tinyusb: ^1.1
+  idf: ^5.0
+  georgik/lua: ^5.5.0~7
+
+
+
+  espressif/mdns: '*'
